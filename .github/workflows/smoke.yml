@@ -1,0 +1,32 @@
+name: Smoke
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  protocol-math:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify protocol arithmetic
+        run: python3 scripts/verify-protocol-math.py
+
+  lib-tests-no-sdl:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y build-essential cmake
+      - name: Configure (no examples, no SDL)
+        run: cmake . -DCMAKE_BUILD_TYPE=Release -DGGWAVE_BUILD_EXAMPLES=OFF -DGGWAVE_SUPPORT_SDL2=OFF
+      - name: Build and test
+        run: |
+          cmake --build . --config Release -j2
+          ctest --output-on-failure
+

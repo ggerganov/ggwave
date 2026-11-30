@@ -18,7 +18,7 @@
 | 9 | Explicit ultrasound protocol smoke in C++ tests | Tests | Added |
 | 10 | Empty / oversized payload edge checks in C++ tests | Tests | Added (documents: empty encodes 0 bytes; oversized truncates to 140) |
 | 11 | Dependabot for GitHub Actions | Security | Added |
-| 12 | `docs/BUILD-WINDOWS.md` | Docs | Added |
+| 12 | `docs/WINDOWS-BUILD.md` | Docs | Added |
 | 13 | Stronger Python binding tests (ultrasound + assertions) | Tests | Extended |
 | 14 | `CHANGELOG-FORK.md` | Docs | Added |
 | 15 | CMake `GGWAVE_BUILD_TESTS` help string was copy-pasted "examples" | Bugfix | Fixed |

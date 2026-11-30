@@ -10,7 +10,7 @@
 
 Tiny data-over-sound library.
 
-**Betterment docs:** [PROTOCOL](docs/PROTOCOL.md) · [SAMPLE-RATE](docs/SAMPLE-RATE.md) · [RELATED](docs/RELATED.md) · [BUILD-WINDOWS](docs/BUILD-WINDOWS.md) · [SECURITY](SECURITY.md)
+**Betterment docs:** [PROTOCOL](docs/PROTOCOL.md) · [SAMPLE-RATE](docs/SAMPLE-RATE.md) · [RELATED](docs/RELATED.md) · [WINDOWS-BUILD](docs/WINDOWS-BUILD.md) · [SECURITY](SECURITY.md)
 
 Click on the images below to hear what it sounds like:
 

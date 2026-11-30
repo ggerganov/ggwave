@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #ifndef GGWAVE_H
 #define GGWAVE_H
 
@@ -116,7 +117,7 @@ extern "C" {
     //   The sample rates are values typically between 1000 and 96000.
     //   Default value: GGWave::kDefaultSampleRate
     //
-    //   The captured audio is resampled to the specified sampleRate if sampleRatInp
+    //   The captured audio is resampled to the specified sampleRate if sampleRateInp
     //   is different from sampleRate. Same applies to the transmitted audio.
     //
     //   The samplesPerFrame is the number of samples on which ggwave performs FFT.

@@ -8,6 +8,8 @@
 
 Tiny data-over-sound library.
 
+**Docs:** [PROTOCOL](docs/PROTOCOL.md) · [SAMPLE-RATE](docs/SAMPLE-RATE.md) · [RELATED](docs/RELATED.md) · [WINDOWS-BUILD](docs/WINDOWS-BUILD.md) · [SECURITY](SECURITY.md)
+
 Click on the images below to hear what it sounds like:
 
 <a href="https://youtu.be/S2YdGefZiy4"><img width="100%" src="media/ggwave0.gif"></img></a>

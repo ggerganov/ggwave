@@ -321,5 +321,56 @@ int main(int argc, char ** argv) {
         }
     }
 
+    // Betterment pass 9: explicit ultrasound protocol smoke (fixed-length, digital loopback).
+    {
+        printf("Betterment: ultrasound protocol smoke\n");
+        const char * ultraPayload = "ultra-ok";
+        const int ultraLen = (int) strlen(ultraPayload);
+        auto parameters = GGWave::getDefaultParameters();
+        parameters.payloadLength = ultraLen;
+        parameters.sampleFormatInp = GGWAVE_SAMPLE_FORMAT_F32;
+        parameters.sampleFormatOut = GGWAVE_SAMPLE_FORMAT_F32;
+        GGWave instance(parameters);
+        const auto protocolId = GGWAVE_PROTOCOL_ULTRASOUND_FAST;
+        instance.rxProtocols().only(GGWave::ProtocolId(protocolId));
+        CHECK(instance.init(ultraLen, ultraPayload, GGWave::ProtocolId(protocolId), 25));
+        const auto nBytes = instance.encode();
+        CHECK(nBytes > 0);
+        { auto p = (const uint8_t *)(instance.txWaveform()); buffer.resize(nBytes); memcpy(buffer.data(), p, nBytes); }
+        instance.decode(buffer.data(), buffer.size());
+        GGWave::TxRxData result;
+        CHECK(instance.rxTakeData(result) == ultraLen);
+        for (int i = 0; i < ultraLen; ++i) {
+            CHECK(ultraPayload[i] == (char) result[i]);
+        }
+    }
+
+    // Betterment pass 10: empty / oversized payload edge behavior (documents current API).
+    {
+        printf("Betterment: payload edge cases\n");
+        auto parameters = GGWave::getDefaultParameters();
+        parameters.sampleFormatInp = GGWAVE_SAMPLE_FORMAT_F32;
+        parameters.sampleFormatOut = GGWAVE_SAMPLE_FORMAT_F32;
+        GGWave instance(parameters);
+        instance.rxProtocols().only(GGWAVE_PROTOCOL_AUDIBLE_FAST);
+
+        // Empty payload: init currently succeeds, but there is nothing to encode.
+        CHECK(instance.init(0, "", GGWAVE_PROTOCOL_AUDIBLE_FAST, 10));
+        CHECK(instance.encode() == 0);
+
+        // Oversized payload: truncated to kMaxLengthVariable (140), not rejected.
+        std::string huge(4096, 'B');
+        CHECK(instance.init((int) huge.size(), huge.data(), GGWAVE_PROTOCOL_AUDIBLE_FAST, 10));
+        const auto nBytes = instance.encode();
+        CHECK(nBytes > 0);
+        { auto p = (const uint8_t *)(instance.txWaveform()); buffer.resize(nBytes); memcpy(buffer.data(), p, nBytes); }
+        instance.decode(buffer.data(), buffer.size());
+        GGWave::TxRxData result;
+        CHECK(instance.rxTakeData(result) == GGWave::kMaxLengthVariable);
+        for (int i = 0; i < GGWave::kMaxLengthVariable; ++i) {
+            CHECK(result[i] == 'B');
+        }
+    }
+
     return 0;
 }

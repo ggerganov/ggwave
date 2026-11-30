@@ -1,12 +1,16 @@
 # ggwave
 
-[![Actions Status](https://github.com/ggerganov/ggwave/workflows/CI/badge.svg)](https://github.com/ggerganov/ggwave/actions)
+> **Fork notice:** this repository is [ceedot-rock/ggwave](https://github.com/ceedot-rock/ggwave), a betterment fork of [ggerganov/ggwave](https://github.com/ggerganov/ggwave). See [FORK.md](FORK.md) and [BETTERMENT.md](BETTERMENT.md). Prefer upstream unless you want these changes.
+
+[![Actions Status](https://github.com/ceedot-rock/ggwave/workflows/CI/badge.svg)](https://github.com/ceedot-rock/ggwave/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![ggwave badge][changelog-badge]][changelog]
 [![pypi](https://img.shields.io/pypi/v/ggwave.svg)](https://pypi.org/project/ggwave/)
 [![npm](https://img.shields.io/npm/v/ggwave.svg)](https://www.npmjs.com/package/ggwave/)
 
 Tiny data-over-sound library.
+
+**Betterment docs:** [PROTOCOL](docs/PROTOCOL.md) · [SAMPLE-RATE](docs/SAMPLE-RATE.md) · [RELATED](docs/RELATED.md) · [BUILD-WINDOWS](docs/BUILD-WINDOWS.md) · [SECURITY](SECURITY.md)
 
 Click on the images below to hear what it sounds like:
 

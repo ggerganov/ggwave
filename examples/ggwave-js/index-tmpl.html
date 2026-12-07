@@ -9,9 +9,11 @@
 
             <br><br>
 
-            <div>Tx Data:</div> <textarea name="textarea" id="txData" style="width:300px;height:100px;">Hello javascript</textarea><br>
+            <label for="txData">Tx Data:</label><br>
+            <textarea name="textarea" id="txData" style="width:300px;height:100px;" aria-describedby="txStatus">Hello javascript</textarea><br>
 
             <button onclick="onSend();">Send</button>
+            <div id="txStatus" role="status"></div>
 
             <br><br>
 
@@ -53,6 +55,14 @@
             });
 
             var txData = document.getElementById("txData");
+            var txStatus = document.getElementById("txStatus");
+            var txEncoder = new TextEncoder();
+            // Keep in sync with GGWave::kMaxLengthVariable in include/ggwave/ggwave.h.
+            var maxTxBytes = 140;
+            txData.addEventListener("input", function () {
+                txStatus.textContent = "";
+            });
+
             var rxData = document.getElementById("rxData");
             var captureStart = document.getElementById("captureStart");
             var captureStop = document.getElementById("captureStop");
@@ -81,6 +91,13 @@
             //
 
             function onSend() {
+                var txBytes = txEncoder.encode(txData.value).length;
+                if (txBytes > maxTxBytes) {
+                    txStatus.textContent = "Message is " + txBytes + " UTF-8 bytes. Shorten it to " + maxTxBytes + " bytes or fewer before sending.";
+                    return;
+                }
+                txStatus.textContent = "";
+
                 init();
 
                 // pause audio capture during transmission
